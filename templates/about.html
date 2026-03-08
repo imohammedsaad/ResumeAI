@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">📄</span>
+            <span class="logo-text">ResumeAI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about" class="active">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="results-header">
+            <h1>About This Project</h1>
+            <p>A student project exploring AI-powered resume analysis</p>
+        </div>
+
+        <div class="about-section">
+            <h2>📌 Project Overview</h2>
+            <p>
+                The AI Resume Analyzer is a Python-based application that uses Natural Language Processing (NLP)
+                and Machine Learning (ML) to analyze resumes. Users can upload a PDF resume, and the system will
+                automatically extract key information, identify skills, and predict the most suitable job role.
+            </p>
+            <p>
+                This project demonstrates core concepts in NLP such as tokenization, stopword removal,
+                and TF-IDF vectorization, combined with a machine learning classification pipeline
+                using Scikit-learn's Naive Bayes classifier.
+            </p>
+        </div>
+
+        <div class="about-section">
+            <h2>🛠️ Technology Stack</h2>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <h3>🐍 Python</h3>
+                    <p>Core programming language</p>
+                </div>
+                <div class="tech-item">
+                    <h3>🌐 Flask</h3>
+                    <p>Web framework for the UI</p>
+                </div>
+                <div class="tech-item">
+                    <h3>📝 NLTK</h3>
+                    <p>Natural Language Toolkit for text processing</p>
+                </div>
+                <div class="tech-item">
+                    <h3>🤖 Scikit-learn</h3>
+                    <p>ML library for TF-IDF & classification</p>
+                </div>
+                <div class="tech-item">
+                    <h3>📄 PyPDF2</h3>
+                    <p>PDF text extraction</p>
+                </div>
+                <div class="tech-item">
+                    <h3>🔢 NumPy</h3>
+                    <p>Numerical computing</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>⚙️ How It Works</h2>
+            <p><strong>1. PDF Parsing:</strong> The uploaded PDF is read using PyPDF2 to extract raw text content from all pages.</p>
+            <p><strong>2. Text Cleaning:</strong> The extracted text is cleaned by removing special characters and extra whitespace.</p>
+            <p><strong>3. NLP Processing:</strong> NLTK tokenizes the text and removes stopwords. Skills are extracted by matching against a predefined database.</p>
+            <p><strong>4. ML Classification:</strong> The cleaned text is vectorized using TF-IDF (Term Frequency-Inverse Document Frequency) and classified using a Multinomial Naive Bayes model trained on sample resume data.</p>
+            <p><strong>5. Results Display:</strong> The Flask interface shows extracted information, detected skills, and the predicted job role with confidence scores.</p>
+        </div>
+
+        <div class="about-section">
+            <h2>📂 Project Structure</h2>
+            <p><code>app.py</code> — Main Flask application with routes</p>
+            <p><code>resume_parser.py</code> — PDF parsing and text extraction</p>
+            <p><code>nlp_processor.py</code> — NLP processing and skill extraction</p>
+            <p><code>classifier.py</code> — ML pipeline (TF-IDF + Naive Bayes)</p>
+            <p><code>templates/</code> — HTML templates for the web interface</p>
+            <p><code>static/</code> — CSS stylesheets</p>
+        </div>
+
+        <div class="actions">
+            <a href="/" class="btn btn-primary" style="width: auto;">📤 Try It Out</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>AI Resume Analyzer — Built with Python, NLTK, Scikit-learn & Flask</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Resume Analyzer - Upload your resume and get instant AI-powered analysis with skill extraction and job role prediction.">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">📄</span>
+            <span class="logo-text">ResumeAI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="/about">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for msg in messages %}
+            <div class="flash-msg">⚠️ {{ msg }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>AI Resume Analyzer</h1>
+            <p>Upload your resume and let our AI extract key skills, analyze content, and predict the best-fit job role for you.</p>
+            <div class="tech-badges">
+                <span class="badge">🐍 Python</span>
+                <span class="badge">📝 NLTK</span>
+                <span class="badge">🤖 Scikit-learn</span>
+                <span class="badge">🌐 Flask</span>
+            </div>
+        </section>
+
+        <!-- Upload Card -->
+        <div class="upload-card">
+            <form action="/analyze" method="POST" enctype="multipart/form-data" id="uploadForm">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📤</div>
+                    <h3>Drop your resume here</h3>
+                    <p>or click to browse — PDF files only (max 5MB)</p>
+                    <input type="file" name="resume" id="resumeInput" accept=".pdf">
+                </div>
+                <div class="file-name" id="fileName"></div>
+                <div class="spinner" id="spinner"></div>
+                <button type="submit" class="btn btn-primary" id="analyzeBtn" disabled>
+                    🔍 Analyze Resume
+                </button>
+            </form>
+        </div>
+
+        <!-- Features -->
+        <div class="features">
+            <div class="feature-card">
+                <div class="icon">📄</div>
+                <h3>PDF Parsing</h3>
+                <p>Automatically extracts text from uploaded PDF resumes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🔤</div>
+                <h3>NLP Processing</h3>
+                <p>Tokenization & keyword extraction using NLTK.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🎯</div>
+                <h3>Skill Detection</h3>
+                <p>Identifies technical and soft skills from your resume.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🤖</div>
+                <h3>Job Prediction</h3>
+                <p>ML model predicts best-fit job role using TF-IDF.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>AI Resume Analyzer — Built with Python, NLTK, Scikit-learn & Flask</p>
+    </footer>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const resumeInput = document.getElementById('resumeInput');
+        const fileName = document.getElementById('fileName');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const spinner = document.getElementById('spinner');
+        const form = document.getElementById('uploadForm');
+
+        // Show file name when selected
+        resumeInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                fileName.textContent = '📎 Selected: ' + this.files[0].name;
+                fileName.classList.add('visible');
+                analyzeBtn.disabled = false;
+            } else {
+                fileName.classList.remove('visible');
+                analyzeBtn.disabled = true;
+            }
+        });
+
+        // Drag and drop effects
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', function() {
+            this.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+        });
+
+        // Show spinner on submit
+        form.addEventListener('submit', function() {
+            analyzeBtn.disabled = true;
+            analyzeBtn.textContent = '⏳ Analyzing...';
+            spinner.style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
